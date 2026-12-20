@@ -1,0 +1,47 @@
+<svg class="factory" viewBox="0 0 700 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="engrave" patternUnits="userSpaceOnUse" width="3" height="3"><path d="M0 1h3" stroke="var(--paper)" stroke-width=".7"/></pattern>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="8" height="8"><circle cx="1" cy="2" r=".55" fill="currentColor"/><circle cx="5" cy="6" r=".48" fill="currentColor"/></pattern>
+    <pattern id="bricks" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h12M0 3h12M4 0v3M10 3v3" fill="none" stroke="var(--paper)" stroke-width=".35"/></pattern>
+    <pattern id="window" width="26" height="23" patternUnits="userSpaceOnUse"><path d="M2 4h19v15H2Z" fill="var(--pane)"/><path d="M8 4v15m7-15v15M2 11h19" stroke="var(--ink-art)" stroke-width="1.6"/></pattern>
+    <linearGradient id="fade"><stop stop-color="black"/><stop offset=".32" stop-color="white"/></linearGradient>
+    <mask id="inkEdge"><path d="M0 0h700v220H0Z" fill="url(#fade)"/></mask>
+    <g id="pole" fill="none" stroke="currentColor" stroke-linecap="square"><path d="M0 1v135" stroke-width="3"/><path d="M-15 9h30M-11 17h22" stroke-width="2.3"/><path d="M-13 9V4M13 9V4M-8 17v-5M8 17v-5M-5 9V4M5 9V4M-10 17l10 9 10-9" stroke-width="1.5"/></g>
+    <g id="roof"><path d="M0 124l63-26v26Z"/><path d="M18 121l42-18v18Z" fill="#c6c7b8"/><path d="M37 112v11m13-17v17m-4-10h13" stroke="var(--ink-art)" stroke-width="2"/></g>
+    <g id="wheel" fill="none" stroke="currentColor"><circle r="31.5" stroke-width="4.3"/><circle r="28.4" stroke-width="1"/><circle r="3.5" fill="currentColor"/><g id="spokes" stroke-width=".6"><path d="M0-29V29M-29 0h58M-20.5-20.5l41 41m-41 0 41-41"/></g><use href="#spokes" transform="rotate(15)"/><use href="#spokes" transform="rotate(30)"/></g>
+    <g id="leaves"><path d="M0 0q4-15 0-23M1-8l8-8m-8 4-7-6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M0-20q-9-10-2-14 5 5 2 14M6-12q1-9 10-10-1 9-10 10M-4-16q-11 0-10-10 9 0 10 10" fill="currentColor"/></g>
+  </defs>
+  <g mask="url(#inkEdge)">
+    <path d="M0 0h700v220H0Z" fill="url(#grain)" opacity=".32"/>
+    <circle cx="456" cy="105" r="81" fill="#cc5836"/><circle cx="456" cy="105" r="81" fill="url(#engrave)" opacity=".82"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.1" opacity=".75"><path d="M324 53q8 0 12 6 1-8 11-10m-45-15q5 0 9 5 0-7 8-9m23 1q3 0 6 3 1-4 5-6"/><path d="M39 63Q191 80 276 58t174-9m-253 3Q279 24 340 42" stroke-width=".5" opacity=".4"/></g>
+    <path fill="#95a098" opacity=".43" d="M0 167 101 151l17-12 21 3 37-16 34 9 28-10 19 5 28-14 16 4 39-10 17 4 42-11 22 5 20-5 40 6 69-31 17 4 28-11 19 5 47-20 41 10V220H0Z"/>
+    <path fill="#848e85" opacity=".66" d="M42 193v-42h56v-14h37v-8h18v12h17v-12h12v-9h5v8h30v11h20v-8h26v-14h30v28h67v-6h110v-16h31v-15h24l5-35h4l5 32h50v-6h86v97Z"/>
+    <g fill="var(--ink-art)">
+      <path d="M198 156h26l3-99h-2v-5h17v5h-2l4 99h42l3-72h-2v-4h12v4h-2l4 72v30H198Z"/>
+      <path d="M227 59h13v51h-13Z" fill="url(#bricks)"/><path d="M226 64h14m-14 8h14m49 22h8" stroke="var(--pane)" stroke-width="2"/>
+      <path d="M163 122h328v67H163Z"/><use href="#roof" x="161"/><use href="#roof" x="225"/><use href="#roof" x="289"/><use href="#roof" x="353"/><use href="#roof" x="417"/>
+      <path d="M164 127h319v48H164Z" fill="url(#bricks)" opacity=".33"/><path d="M172 139h303v23H172Z" fill="url(#window)"/>
+      <path d="M317 117v-15h94v15"/><rect x="320" y="105" width="88" height="16" fill="var(--pane)"/><text x="364" y="117.6" font-size="11.8" font-weight="bold" letter-spacing="3.5" text-anchor="middle">河西印刷厂</text>
+      <path d="M480 165h43v-19l37-16 36 16v14h24v-8h85v37H470Z"/>
+    </g>
+    <path fill="var(--paper)" d="M0 173h233l181 8 73 7 138-5v39H0Z"/>
+    <path stroke="currentColor" fill="none" opacity=".52" stroke-width="1" d="M33 179h229m-19 3h85m-211 3h87m53 2h88m20-2h32m-220 6h184m-113 4h100m-225 5h85m-3-5h64"/>
+    <g color="var(--ink-art)"><use href="#pole" transform="translate(135 103) scale(.55)"/><use href="#pole" transform="translate(493 74) scale(.82)"/><use href="#pole" transform="translate(660 12) scale(1.52)"/>
+    <g fill="none" stroke="currentColor" stroke-width=".9"><path d="M-10 98Q69 124 127 108Q294 152 482 81Q575 81 641 26L709 12M-10 102Q69 129 142 108Q294 162 504 81Q585 85 680 26L708 21M-10 117Q69 139 139 112Q315 197 499 87Q595 99 673 38L710 30"/></g>
+    <path fill="currentColor" d="M52 220l90-5 11-3 40 1 72-8h44l99-5 49 5h262v20H31Z"/>
+    <g stroke="currentColor" fill="none"><path d="M251 186h223m-223 9h223m169-9h57m-57 9h57" stroke-width="2"/><path d="M255 183v27m42-27v24m42-24v19m42-19v19m42-19v20m42-20v26m185-26v26m36-26v26" stroke-width="4"/></g>
+    <use href="#leaves" transform="translate(427 208) rotate(9) scale(.7)"/><use href="#leaves" transform="translate(446 208) rotate(-20) scale(.5)"/><use href="#leaves" transform="translate(659 209) rotate(11) scale(1.3)"/><use href="#leaves" transform="translate(681 211) rotate(24) scale(1.7)"/>
+    </g>
+    <g transform="translate(0 1)" color="var(--cycle)" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#wheel" transform="translate(501 171)"/><use href="#wheel" transform="translate(602 171)"/>
+      <g fill="none" stroke="currentColor"><path d="M501 171l26-42 16 46-42-4Zm26-42 57-5-41 51 43-43M578 107l17 55 7 9m-75-42-4-12" stroke-width="3.9"/>
+      <path d="M501 171 487 136h34L501 171m-30-35h53M466 165a36 36 0 0 1 65-15m41 2a36 36 0 0 1 63 7" stroke-width="1.6"/>
+      <path d="M578 108q3-6 10-4t4 7h-14l-15 3" stroke-width="3"/><path d="M556 114h10M512 116l22 1" stroke-width="5.6"/>
+      <circle cx="543" cy="175" r="9.5" stroke-width="2.1"/><path d="M505 165l38 .5m-40 10.5 40 8.5m-8-22 16 25m-21-25h10m6 25h10" stroke-width="1.4"/>
+      <path d="M590 116h31l-5 18h-21Zm6 0 4 18m2-18 3 18m5-18-1 18m7-18-3 18m-21-12h26m-24 6h21" stroke-width="1.25"/>
+      <path d="M531 137 581 132" stroke="#ad4527" stroke-width="1.5"/></g>
+      <path d="m496 134-6-4 1-7 21-2 6 13Z" fill="#cc5836"/><path d="m501 122 1 11m5-11 1 11" stroke="var(--paper)"/>
+    </g>
+  </g>
+</svg>

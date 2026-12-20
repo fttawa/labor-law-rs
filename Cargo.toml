@@ -1,0 +1,13 @@
+[package]
+name = "labor-law-rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "劳动法.rs · 印刷厂里的一百零七个中文 Rust 函数"
+repository = "https://github.com/fttawa/labor-law-rs"
+
+[profile.release]
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

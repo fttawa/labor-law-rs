@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>劳动法.rs · 河西印刷厂</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9A9 9 0 1 1 4 17"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14Z"/></symbol>
+</svg>
+<svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8m12-7v1q0 3-4 3H9q-3 0-3 3"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M8 6h9q5 0 5 3t-5 3H7q-5 0-5 3t5 3h9"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5ZM9 8h3m-3 4h7m-7 4h7"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m9-1h9"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.3"/></symbol>
+</svg>
+<header>
+  <button class="icon" id="openMenu" aria-label="切换目录" aria-controls="directory" aria-expanded="true"><svg><use href="#i-menu"/></svg></button>
+  <a href="#1" id="home" class="logo" title="从第一条读起">
+    <svg viewBox="0 0 46 46" class="seal" aria-hidden="true"><g transform="rotate(-5 23 23)" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="38" height="38" rx="3"/><path stroke-width="3" d="M15 10h-4v9l-3 4 3 4v9h4m16 0h4v-9l3-4-3-4v-9h-4M17 14h12m-6 0v17m-7 0h14"/></g></svg>
+    <span>劳动法<b>.rs</b></span>
+  </a>
+  <div class="spacer"></div>
+  <button id="routeBtn" class="plain"><svg><use href="#i-route"/></svg><span>阅读线索</span></button>
+  <button id="bookmarks" class="plain" aria-label="我的书签"><svg><use href="#i-pin"/></svg><span>书签</span></button>
+  <i class="divider"></i>
+  <button id="theme" class="icon" aria-label="切换深色模式" title="切换明暗模式"><svg><use href="#i-moon"/></svg></button>
+  <button id="aboutButton" class="icon" aria-label="读本说明" title="读本说明和快捷键"><svg><use href="#i-info"/></svg></button>
+</header>
+<div id="shade" hidden></div>
+<aside id="directory" aria-label="目录">
+  <div class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" aria-label="搜索篇名、法条或代码" placeholder="搜条号、人物或代码" autocomplete="off"><kbd>/</kbd></div>
+  <div class="filters"><button id="fullBook" aria-pressed="true">目录</button><button id="forks" aria-pressed="false"><svg><use href="#i-fork"/></svg>双读</button><button id="saved" aria-pressed="false"><svg><use href="#i-pin"/></svg>书签</button><button id="closeMenu" class="icon mobile" aria-label="关闭目录"><svg><use href="#i-x"/></svg></button></div>
+  <div id="listNote" hidden></div><nav aria-label="各章条文" id="toc"></nav>
+  <div class="imprint">河西印刷厂<span>13 章　107 条</span></div>
+</aside>
+<main id="main">
+  <section class="banner">
+    <!--ART-->
+    <div class="inner heading">
+      <div id="breadcrumb"></div><h1 id="title"></h1>
+      <div id="edition">《中华人民共和国劳动法》<span>2018 年第二次修正</span></div>
+    </div>
+  </section>
+  <div class="bar"><div class="inner tabs">
+    <button id="pairTab" aria-pressed="true"><svg><use href="#i-code"/></svg>代码对照</button>
+    <button id="readTab" aria-pressed="false"><svg><use href="#i-book"/></svg>连读</button>
+    <button id="lawTab" aria-pressed="false"><svg><use href="#i-note"/></svg>法条原文</button>
+    <div class="spacer"></div>
+    <button class="letter" id="smaller" aria-label="缩小文字">A−</button><button class="letter" id="bigger" aria-label="放大文字">A+</button>
+    <button class="icon" id="pin" aria-label="保存书签" title="保存书签 (B)"><svg><use href="#i-pin"/></svg></button>
+  </div></div>
+  <div class="inner">
+    <div id="trail" hidden></div>
+    <div class="columns" id="pair">
+      <section id="source" aria-label="Rust 源码">
+        <div class="actions"><span class="rs">R</span><span id="filename"></span><div class="spacer"></div>
+          <button id="copy" class="plain" title="复制带 main() 的代码"><svg><use href="#i-copy"/></svg>复制</button>
+          <button id="save" class="icon" aria-label="下载本条源码" title="保存本条 .rs"><svg><use href="#i-save"/></svg></button>
+          <button id="expand" class="icon" title="展开代码" aria-label="展开代码"><svg><use href="#i-full"/></svg></button>
+        </div>
+        <pre tabindex="0"><code id="snippet"></code></pre>
+        <div class="status"><span id="runtime">Rust · WASM</span><code id="call"></code></div>
+      </section>
+      <article id="result">
+        <div class="resultHead"><h2><svg><use href="#i-terminal"/></svg>运行结果</h2><button id="run"><svg><use href="#i-play"/></svg>运行</button></div>
+        <div id="choices" hidden></div>
+        <div id="output" aria-live="polite"></div>
+        <p id="note"></p>
+        <details id="proof" hidden><summary id="question"></summary><div id="diff"></div><p id="error"></p><p id="why"></p><button class="plain" id="saveProof">下载改错校样 .rs</button></details>
+      </article>
+    </div>
+    <section id="reading" hidden></section>
+    <article id="law">
+      <h2><span id="label"></span><small>法条原文</small></h2><div id="text"></div>
+      <div id="sideNote"><p id="margin"></p><div id="links"></div></div>
+    </article>
+    <footer><button id="prev" class="plain" aria-label="上一条"><svg class="flip"><use href="#i-arrow"/></svg><span id="prevName"></span></button><div id="progress"></div><button id="next" class="plain" aria-label="下一条"><span id="nextName"></span><svg><use href="#i-arrow"/></svg></button></footer>
+  </div>
+</main>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <form method="dialog"><button class="icon" aria-label="关闭说明"><svg><use href="#i-x"/></svg></button></form>
+  <h2 id="aboutTitle">河西印刷厂的校样</h2>
+  <p>工人们在印一本写着自己的书。107 条法条各取一个动作，写成一段独立的中文 Rust。人名、工厂、对话和算例均属虚构。各篇的年代可以不同，每次选择只改变眼前的这一页。</p>
+  <p>点击「运行」会在本机调用 Rust 编译的 WebAssembly。禁用它时，读本保留编书时算出的两种结果。复制或下载都附上当前选择与 <code>main()</code>。书签保存在本机浏览器中，输入和选择不会上传。</p>
+  <p><kbd>/</kbd> 搜索，<kbd>←</kbd> <kbd>→</kbd> 翻页，<kbd>B</kbd> 收藏。可搜 <code>38</code>、<code>小满</code>、<code>rust:take</code>、<code>text:休息</code>。选「双读」查看有另一种读法的篇目。</p>
+  <p>六张改错校样各改动一行，点开问题可看本地 rustc 验证过的错误码。浏览器仅展示记录。跳到 <span id="proofLinks"></span>。</p>
+  <p>正文采用 2018 年 12 月 29 日第二次修正的《中华人民共和国劳动法》。篇名、输出和页边注是编者创作，仅供阅读，不构成个案法律意见。</p>
+  <p><a href="https://sjt.ln.gov.cn/sjt/sjzc/flfg/2026092409524138388/index.shtml" target="_blank" rel="noopener noreferrer">核对法条 ↗</a>　<a href="https://github.com/fttawa/labor-law-rs" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></p>
+</dialog>
+<dialog id="routes" aria-labelledby="routeTitle"><form method="dialog"><button class="icon" aria-label="关闭线索"><svg><use href="#i-x"/></svg></button></form><h2 id="routeTitle">沿着一条线读</h2><div id="routesList"></div></dialog>
+<dialog id="codeZoom" aria-label="本条完整 Rust 程序"><form method="dialog"><button class="icon" aria-label="收起代码"><svg><use href="#i-x"/></svg></button></form><pre tabindex="0"><code id="biggerCode"></code></pre></dialog>
+<noscript>离线交互读本需要启用 JavaScript。仓库的 data 目录也有纯文本正文。</noscript>
+<script type="application/json" id="data">__ARTICLES__</script>
+<script type="application/json" id="lines">__TRAILS__</script>
+<script type="application/octet-stream" id="wasm">__WASM__</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
